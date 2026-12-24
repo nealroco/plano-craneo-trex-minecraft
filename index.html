@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano Interactivo Minecraft — Base Cráneo de T-Rex (15×23×17)</title>
+  <meta name="description" content="Visor interactivo capa por capa (Y=1..17) en 2D y 3D isométrico, corte lateral, alzado frontal, guía paso a paso y checklist de materiales en stacks para construir la base Cráneo de T-Rex en Minecraft." />
+  <meta property="og:title" content="Plano Interactivo Minecraft — Base Cráneo de T-Rex (15×23×17)" />
+  <meta property="og:description" content="Visor capa por capa (Y=1..17) en 2D y 3D isométrico, corte lateral, alzado frontal y checklist de materiales en stacks para construir la base Cráneo de T-Rex en Minecraft." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nealroco.github.io/plano-craneo-trex-minecraft/" />
+  <meta property="og:image" content="https://nealroco.github.io/plano-craneo-trex-minecraft/ref_exterior.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plano Interactivo Minecraft — Base Cráneo de T-Rex (15×23×17)" />
+  <meta name="twitter:description" content="Explora las 17 capas en 2D/3D, guía paso a paso y checklist en stacks para Survival." />
+  <meta name="twitter:image" content="https://nealroco.github.io/plano-craneo-trex-minecraft/ref_exterior.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #131c31;
+      --content: #0f172a;
+      --border: #2b3954;
+      --card-border: #24324b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+    }
+    html[data-theme="light"] {
+      --background: #f1f5f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Plano Interactivo: Base Cráneo de T-Rex</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          15 × 23 × 17 bloques (X=0..14 · Z=0..22 · Y=1..17 sobre el césped Y=0) · 1 875 bloques conectados · Inspirado en ALKE Builds
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Eje simetría: X = 7</span>
+        <span id="layerSummaryPill" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] font-mono tabular-nums">Capa Y=1</span>
+        <button id="btnCopyLink" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-85 font-medium transition">🔗 Copiar enlace</button>
+        <button id="btnTheme" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-85 font-medium transition" title="Cambiar entre tema claro y oscuro">☀️ Tema claro</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 justify-between">
+        <div class="flex items-center gap-2 min-w-0 flex-1 max-w-xl">
+          <button id="btnPrev" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 text-xs font-medium shrink-0" title="Bajar 1 capa">−1</button>
+          <div class="flex-1 min-w-[120px] flex flex-col gap-0.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">Altura <span id="layerLabel" class="font-mono tabular-nums">Y = 1 / 17</span></span>
+              <span id="layerZone" class="text-[var(--muted-foreground)] truncate ml-2">Planta Baja · Huella y entrada</span>
+            </div>
+            <input id="layerSlider" type="range" min="1" max="17" value="1" class="w-full accent-[var(--primary)] cursor-pointer" />
+          </div>
+          <button id="btnNext" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 text-xs font-medium shrink-0" title="Subir 1 capa">+1</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button id="btnPlay" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">▶ Animar</button>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-lg border border-[var(--card-border)]">
+            <input id="chkGhost" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span>Fantasma Y−1</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-lg border border-[var(--card-border)]">
+            <input id="chkCodes" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span>Códigos</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1.5 rounded-lg border border-[var(--card-border)]">
+            <input id="chkSlice3D" type="checkbox" class="accent-[var(--primary)]" />
+            <span>Solo capa en 3D</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Jumps -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs whitespace-nowrap">
+        <span class="text-[var(--muted-foreground)] mr-1">Saltos:</span>
+        <button data-jump="1" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Piso 1 (Y=1)</button>
+        <button data-jump="2" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Almacén (Y=2)</button>
+        <button data-jump="5" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Piso 2 Hornos (Y=5)</button>
+        <button data-jump="6" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Muro Hornos (Y=6)</button>
+        <button data-jump="7" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Colmillos (Y=7)</button>
+        <button data-jump="9" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Piso 3 (Y=9)</button>
+        <button data-jump="10" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Encant. + Cama (Y=10)</button>
+        <button data-jump="11" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Fosas + Ventanas (Y=11)</button>
+        <button data-jump="17" class="jump-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:opacity-85">Corona (Y=17)</button>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto border-b border-[var(--border)] pb-2 text-xs font-medium whitespace-nowrap">
+      <button data-tab="plan" class="tab-btn px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Planta 2D + Isométrica 3D</button>
+      <button data-tab="side" class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]">Corte Lateral (Perfil)</button>
+      <button data-tab="front" class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]">Alzado Frontal (Boca)</button>
+      <button data-tab="materials" class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]">Lista de Materiales</button>
+      <button data-tab="guide" class="tab-btn px-3 py-1.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]">Guía y Referencias</button>
+    </nav>
+
+    <!-- TAB 1: PLAN 2D + 3D -->
+    <main id="tab-plan" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: 2D Grid -->
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-semibold">Planta Capa <span id="gridTitleY" class="font-mono">Y = 1</span></div>
+          <div class="text-[var(--muted-foreground)]">▲ Frente / Entrada (Z=0) · ▼ Fondo (Z=22)</div>
+        </div>
+        <div id="gridInspector" class="px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--content)] text-xs min-h-[40px] flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[var(--muted-foreground)]">Pasa el cursor o toca un cuadro para ver coordenadas (X, Y, Z), bloque y nota.</span>
+        </div>
+        <div class="w-full overflow-x-auto pb-1">
+          <canvas id="gridCanvas" class="block mx-auto cursor-crosshair"></canvas>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Eje X=7 resaltado (simetría bilateral)</span>
+          <button id="btnClearFilter" type="button" class="underline hover:opacity-80 hidden">Limpiar filtro de bloque</button>
+        </div>
+      </div>
+
+      <!-- Right: 3D Iso + Legend -->
+      <div class="lg:col-span-6 flex flex-col gap-4 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold">Vista Isométrica 3D <span id="isoModeLabel" class="font-normal text-[var(--muted-foreground)]">(acumulado Y=1..1)</span></span>
+            <div class="flex items-center gap-1">
+              <button data-rot="0" class="rot-btn px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--primary)] text-[var(--primary-foreground)]">Frente-Der</button>
+              <button data-rot="1" class="rot-btn px-2 py-1 rounded border border-[var(--card-border)]">Frente-Izq</button>
+              <button data-rot="2" class="rot-btn px-2 py-1 rounded border border-[var(--card-border)]">Atrás-Izq</button>
+              <button data-rot="3" class="rot-btn px-2 py-1 rounded border border-[var(--card-border)]">Atrás-Der</button>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <canvas id="isoCanvas" class="block mx-auto max-w-full"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Bloques en esta capa (<span id="layerBlockCount" class="font-mono">0</span>)</span>
+            <span class="text-[var(--muted-foreground)]">Clic para resaltar en la planta</span>
+          </div>
+          <div id="layerLegend" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: SIDE VIEW -->
+    <section id="tab-side" class="tab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div>
+          <h2 class="text-sm font-semibold">Perfil Lateral (Z = 0..22 · Y = 1..17)</h2>
+          <p class="text-[var(--muted-foreground)]">Haz clic en cualquier fila horizontal para saltar a esa altura Y.</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button data-side="ext" class="side-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Exterior derecho</button>
+          <button data-side="cut" class="side-btn px-2.5 py-1 rounded-md border border-[var(--card-border)]">Corte central (X=7)</button>
+          <button data-side="left" class="side-btn px-2.5 py-1 rounded-md border border-[var(--card-border)]">Exterior izquierdo</button>
+        </div>
+      </div>
+      <div class="w-full overflow-x-auto">
+        <canvas id="sideCanvas" class="block mx-auto cursor-pointer"></canvas>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">
+        En el <strong>Corte central (X=7)</strong> se aprecian la escalera roja de entrada (Z=0..1), escalera monumental al Piso 2 (Z=11..14), nicho de ahumadores (Z=21), mesa de encantamientos (Z=5), cama roja (Z=19..20) y la pendiente continua del domo (Y=12→17).
+      </p>
+    </section>
+
+    <!-- TAB 3: FRONT VIEW -->
+    <section id="tab-front" class="tab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div>
+          <h2 class="text-sm font-semibold">Alzado Frontal — Boca Abierta (X = 0..14 · Y = 1..17)</h2>
+          <p class="text-[var(--muted-foreground)]">Mirando directamente hacia la entrada (+Z). Haz clic en una altura Y para saltar.</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button data-front="ext" class="front-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Vista exterior</button>
+          <button data-front="z20" class="front-btn px-2.5 py-1 rounded-md border border-[var(--card-border)]">Corte hornos (Z=20)</button>
+          <button data-front="z14" class="front-btn px-2.5 py-1 rounded-md border border-[var(--card-border)]">Corte escaleras (Z=14)</button>
+        </div>
+      </div>
+      <div class="w-full overflow-x-auto">
+        <canvas id="frontCanvas" class="block mx-auto cursor-pointer"></canvas>
+      </div>
+    </section>
+
+    <!-- TAB 4: MATERIALS -->
+    <section id="tab-materials" class="tab-panel hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold">Lista de Materiales y Checklist de Survival</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Conteos exactos del plano (stacks de 64). *Escalera Roja: en Vanilla sin mods usa <strong>Escalera de Manglar</strong> o <strong>Lana Roja + Alfombra</strong>. *Roble Pálido: 1.21.4+ (alt.: abedul/hierro).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="matScopeAll" type="button" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Total (1 875)</button>
+          <button id="matScopeLayer" type="button" class="px-2.5 py-1 rounded-md border border-[var(--card-border)]">Solo Capa Y</button>
+          <button id="btnResetChecks" type="button" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] text-[var(--muted-foreground)]">Reiniciar checks</button>
+        </div>
+      </div>
+
+      <div id="catFilters" class="flex items-center gap-1.5 overflow-x-auto text-xs whitespace-nowrap pb-0.5"></div>
+
+      <div class="space-y-1">
+        <div class="flex justify-between text-xs">
+          <span class="text-[var(--muted-foreground)]">Progreso recolectado (lista marcada)</span>
+          <span id="matProgressText" class="font-mono tabular-nums">0 / 0 bloques (0%)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="matProgressBar" class="h-full bg-[var(--primary)] transition-all" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <table class="w-full text-xs border-collapse min-w-[600px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+              <th class="py-2 px-2 w-8">✓</th>
+              <th class="py-2 px-2">Bloque</th>
+              <th class="py-2 px-2">Código</th>
+              <th class="py-2 px-2">Categoría</th>
+              <th class="py-2 px-2 text-right">Cantidad</th>
+              <th class="py-2 px-2 text-right">Stacks (64)</th>
+              <th class="py-2 px-2">Uso / Nota</th>
+            </tr>
+          </thead>
+          <tbody id="matTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: GUIDE & REFERENCES -->
+    <section id="tab-guide" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-semibold">Referencias Visuales del Reel Original</h2>
+          <a href="https://www.instagram.com/reel/DfqNGrwq2gR/" target="_blank" rel="noopener noreferrer" class="text-xs underline text-[var(--primary)] hover:opacity-80">Ver Reel de ALKE Builds en Instagram ↗</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <figure class="space-y-1">
+            <img src="./ref_exterior.jpg" alt="Vista exterior final del cráneo de T-Rex" class="w-full h-48 object-cover rounded-lg border border-[var(--card-border)]" loading="lazy" />
+            <figcaption class="text-xs text-[var(--muted-foreground)]">Exterior final y silueta del cráneo</figcaption>
+          </figure>
+          <figure class="space-y-1">
+            <img src="./ref_piso1.jpg" alt="Nivel 1: huella y piso de abeto" class="w-full h-48 object-cover rounded-lg border border-[var(--card-border)]" loading="lazy" />
+            <figcaption class="text-xs text-[var(--muted-foreground)]">Nivel 1 (Y=1): huella y piso de abeto</figcaption>
+          </figure>
+          <figure class="space-y-1">
+            <img src="./ref_piso2.jpg" alt="Nivel 2: entrepiso y sala de hornos" class="w-full h-48 object-cover rounded-lg border border-[var(--card-border)]" loading="lazy" />
+            <figcaption class="text-xs text-[var(--muted-foreground)]">Nivel 2 (Y=5..6): hornos y escaleras</figcaption>
+          </figure>
+          <figure class="space-y-1">
+            <img src="./ref_piso3.jpg" alt="Nivel 3: biblioteca y cama" class="w-full h-48 object-cover rounded-lg border border-[var(--card-border)]" loading="lazy" />
+            <figcaption class="text-xs text-[var(--muted-foreground)]">Nivel 3 (Y=9..15): biblioteca y cama</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-semibold">Dimensiones y Distribución de los 3 Pisos</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <strong>Eje X (Ancho):</strong> 0..14 (15 bloques, eje de simetría en <code>X = 7</code>) ·
+            <strong>Eje Z (Largo):</strong> 0..22 (23 bloques, entrada en <code>Z = 0</code>) ·
+            <strong>Eje Y (Altura):</strong> 1..17 sobre el césped (<code>Y = 0</code>).
+          </p>
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Nivel</th>
+                  <th class="py-1.5 pr-2">Piso</th>
+                  <th class="py-1.5 pr-2">Libre</th>
+                  <th class="py-1.5">Contenido</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr>
+                  <td class="py-2 pr-2 font-medium">Nivel 1 · Entrada</td>
+                  <td class="py-2 pr-2 font-mono">Y=1</td>
+                  <td class="py-2 pr-2 font-mono">Y=2..4</td>
+                  <td class="py-2 text-[var(--muted-foreground)]">Escalinata roja, alfombra central, 10 estanterías, escalera monumental (X=6..8) y 46 cofres.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-medium">Nivel 2 · Hornos</td>
+                  <td class="py-2 pr-2 font-mono">Y=5</td>
+                  <td class="py-2 pr-2 font-mono">Y=6..8</td>
+                  <td class="py-2 text-[var(--muted-foreground)]">Muro trasero de 27 hornos (9 altos hornos, 9 ahumadores, 9 hornos), barriles y 2 escaleras laterales.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-medium">Nivel 3 · Biblioteca</td>
+                  <td class="py-2 pr-2 font-mono">Y=9</td>
+                  <td class="py-2 pr-2 font-mono">Y=10..15</td>
+                  <td class="py-2 text-[var(--muted-foreground)]">Alfombra en cruz, barandas en L, mesa de encantamientos con 16 estanterías, cama roja y bibliotecas altas.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-medium">Techo / Domo</td>
+                  <td class="py-2 pr-2 font-mono">Y=12..17</td>
+                  <td class="py-2 pr-2 font-mono">—</td>
+                  <td class="py-2 text-[var(--muted-foreground)]">Fosas nasales (Z=1, Y=11), fenestra antorbital, órbita ocular, fenestra temporal y corona en Y=17.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
+          <h3 class="text-sm font-semibold">Compatibilidad Minecraft Vanilla sin Mods</h3>
+          <ul class="space-y-2 list-disc pl-4 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">Escalera Roja (e):</strong> en Minecraft Vanilla puro no existe escalera de lana. Usa <strong>Escaleras de Manglar</strong> (<em>Mangrove Stairs</em>), <strong>Lana Roja + Alfombra Roja</strong>, o <em>Crimson Stairs</em> para un tono más oscuro.</li>
+            <li><strong class="text-[var(--foreground)]">Roble Pálido (t, g):</strong> disponible desde <strong>Minecraft 1.21.4</strong>. En versiones anteriores sustitúyelo por <strong>Trampilla/Valla de Abedul</strong> o <strong>Trampilla de Hierro</strong>.</li>
+            <li><strong class="text-[var(--foreground)]">Encantamientos Nivel 30 en Survival:</strong> la alfombra roja en <code>(6,10,5)</code>, <code>(8,10,5)</code>, <code>(7,10,4)</code>, <code>(7,10,6)</code> y sus diagonales bloquea el poder de las estanterías. Para encantar a Nivel 30, reemplaza esos bloques por <strong>Lana Roja en el piso Y=9</strong> dejando el aire libre en Y=10.</li>
+            <li><strong class="text-[var(--foreground)]">Atajos de teclado:</strong> usa las flechas <code>↑</code> / <code>→</code> para subir una capa y <code>↓</code> / <code>←</code> para bajar una capa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-semibold">Guía de Construcción Paso a Paso (6 Fases)</h3>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">1. Terreno y Huella (Y = 1)</div>
+            <p class="text-[var(--muted-foreground)]">Aplana al menos <strong>17 × 25 bloques</strong>. Traza la base de abeto mezclando tablones con ~28% de abeto sin corteza. Rodea con hueso mezclado (cuarzo liso, calcita y concreto blanco) y arma la entrada roja en <code>Z=0..1, X=6..8</code>.</p>
+          </li>
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">2. Mandíbula Inferior y Almacén (Y = 2..4)</div>
+            <p class="text-[var(--muted-foreground)]">Coloca la alfombra central (<code>X=6..8, Z=2..10</code>), 5 estanterías por lado (<code>X=3,11, Z=5..9</code>), escalera central (<code>Z=11..14</code>) y columnas de roble oscuro en <code>Z=11,14,17,20</code> con 3 bahías de cofres. Deja abierta la fenestra mandibular en <code>Z=15..16, Y=5..6</code>.</p>
+          </li>
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">3. Entrepiso y Sala de Hornos (Y = 5..8)</div>
+            <p class="text-[var(--muted-foreground)]">Piso de abeto en <code>Y=5 (Z=14..21)</code>. Muro trasero en <code>Y=6..8</code>: <strong>9 altos hornos</strong> (<code>X=3..5, Z=20</code>), <strong>9 ahumadores</strong> (<code>X=6..8, Z=21</code>) y <strong>9 hornos</strong> (<code>X=9..11, Z=20</code>). Escaleras laterales hacia adelante en <code>X=3..4</code> y <code>X=10..11 (Z=15→12)</code>.</p>
+          </li>
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">4. Mandíbula Superior y Colmillos (Y = 6..9)</div>
+            <p class="text-[var(--muted-foreground)]">Piso Nivel 3 en <code>Y=9 (Z=3..20)</code> dejando los 2 huecos simétricos en <code>X=3..4</code> y <code>X=10..11 (Z=13..15)</code>. Cuelga la encía (<code>Y=8</code>), colmillos (<code>Y=6..7</code>), 4 faroles con cadenas (<code>X=4,10; Z=4,8</code>) y pómulos en <code>X=0,14</code>.</p>
+          </li>
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">5. Encantamientos, Biblioteca y Cama (Y = 10..15)</div>
+            <p class="text-[var(--muted-foreground)]">Alfombra en cruz, barandas en L con muros de diorita y puertas de valla. Mesa de encantamientos en <code>(7,10,5)</code> rodeada por 16 estanterías. Cama roja en <code>X=7, Z=19..20</code>, repisa con maceta y farol en <code>Y=13</code>, y bibliotecas altas en las esquinas.</p>
+          </li>
+          <li class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">6. Esculpido del Cráneo, Domo y Paisajismo (Y = 10..17)</div>
+            <p class="text-[var(--muted-foreground)]">Deja las 4 aberturas anatómicas bilaterales: ranura nasal (<code>Z=4..6, Y=12</code>), fenestra antorbital (<code>Z=8..13, Y=11..13</code>), órbita (<code>Z=16..18, Y=11..15</code>) y temporal (<code>Z=20, Y=11..14</code>). Coloca las 2 fosas nasales de diorita en <code>(5,11,1)</code> y <code>(9,11,1)</code>, cierra el domo hasta <code>Y=17</code> y decora con hojas en la mejilla derecha.</p>
+          </li>
+        </ol>
+      </div>
+
+      <footer class="text-center text-xs text-[var(--muted-foreground)] py-1">
+        Diseño original inspirado en <strong>ALKE Builds</strong> ·
+        <a href="https://www.instagram.com/reel/DfqNGrwq2gR/" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">Reel de referencia</a> ·
+        <a href="https://github.com/nealroco/plano-craneo-trex-minecraft" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-80">Repositorio en GitHub</a>
+      </footer>
+    </section>
+
+  </div>
+
+<script>
+const MODEL = {"dims":{"x":15,"y":17,"z":23},"center_x":7,"palette":[{"id":"smooth_quartz","name":"Cuarzo Liso","en":"Smooth Quartz Block","code":"Q","color":"#EDEBE6","cat":"Hueso","note":"Base principal limpia del cráneo y mandíbula","shape":"full"},{"id":"calcite","name":"Calcita","en":"Calcite","code":"C","color":"#DCDBD5","cat":"Hueso","note":"Textura porosa de hueso mezclada con cuarzo","shape":"full"},{"id":"white_concrete","name":"Concreto Blanco","en":"White Concrete","code":"W","color":"#D4D7D8","cat":"Hueso","note":"Tono mate suave para variación orgánica","shape":"full"},{"id":"quartz_stairs","name":"Escalera de Cuarzo Liso","en":"Smooth Quartz Stairs","code":"q","color":"#E2DFD8","cat":"Hueso","note":"Bordes biselados, escalones y curvas","shape":"stair"},{"id":"quartz_slab","name":"Losa de Cuarzo Liso","en":"Smooth Quartz Slab","code":"s","color":"#EAE8E2","cat":"Hueso","note":"Medios bloques en corona y detalles del hocico","shape":"slab"},{"id":"diorite","name":"Diorita","en":"Diorite","code":"D","color":"#C4C2C1","cat":"Hueso","note":"Fosas nasales frontales (textura rugosa)","shape":"full"},{"id":"diorite_wall","name":"Muro de Diorita","en":"Diorite Wall","code":"m","color":"#B3B1AF","cat":"Hueso","note":"Postes de baranda, raíces de colmillos y soporte","shape":"thin"},{"id":"pale_oak_trapdoor","name":"Trampilla de Roble Pálido","en":"Pale Oak Trapdoor","code":"t","color":"#D9D4CF","cat":"Barandas","note":"1.21.4+ (alt.: abedul/hierro). Barandas planas blancas","shape":"flat"},{"id":"pale_oak_fence_gate","name":"Puerta de Valla de Roble Pálido","en":"Pale Oak Fence Gate","code":"g","color":"#CFC8C1","cat":"Barandas","note":"1.21.4+ (alt.: valla de abedul). Pasamanos abiertos","shape":"thin"},{"id":"spruce_planks","name":"Tablones de Abeto","en":"Spruce Planks","code":"P","color":"#745435","cat":"Madera","note":"Pisos principales y techo interior","shape":"full"},{"id":"stripped_spruce_log","name":"Abeto sin Corteza","en":"Stripped Spruce Log","code":"S","color":"#6E5233","cat":"Madera","note":"Mezclado aleatoriamente en pisos para dar veta","shape":"full"},{"id":"dark_oak_log","name":"Tronco de Roble Oscuro","en":"Dark Oak Log","code":"O","color":"#3C2B1A","cat":"Madera","note":"Columnas estructurales del almacén y biblioteca","shape":"full"},{"id":"dark_oak_planks","name":"Tablones de Roble Oscuro","en":"Dark Oak Planks","code":"o","color":"#442D19","cat":"Madera","note":"Vigas superiores y remates oscuros interiores","shape":"full"},{"id":"dark_oak_slab","name":"Losa de Roble Oscuro","en":"Dark Oak Slab","code":"l","color":"#4D331D","cat":"Madera","note":"Repisas, escalones de esquina y remates","shape":"slab"},{"id":"dark_oak_trapdoor","name":"Trampilla de Roble Oscuro","en":"Dark Oak Trapdoor","code":"d","color":"#4A311B","cat":"Madera","note":"Cubre estanterías y columnas decorativas","shape":"flat"},{"id":"red_wool","name":"Lana Roja","en":"Red Wool","code":"R","color":"#A32220","cat":"Rojo","note":"Base de escalones y detalles bajo alfombra","shape":"full"},{"id":"red_carpet","name":"Alfombra Roja","en":"Red Carpet","code":"r","color":"#B52825","cat":"Rojo","note":"Capa fina sobre el suelo de abeto (pasillos)","shape":"flat"},{"id":"red_stairs","name":"Escalera Roja*","en":"Red Stairs (Mangrove alt.)","code":"e","color":"#8E1F1D","cat":"Rojo","note":"Vanilla: usar Escalera de Manglar o Lana+Alfombra","shape":"stair"},{"id":"chest","name":"Cofre","en":"Chest","code":"X","color":"#A56B27","cat":"Interior","note":"Almacén lateral y bajo escalera central","shape":"full"},{"id":"barrel","name":"Barril","en":"Barrel","code":"B","color":"#8A6238","cat":"Interior","note":"Almacenamiento en Piso 2 y mesitas de noche","shape":"full"},{"id":"crafting_table","name":"Mesa de Trabajo","en":"Crafting Table","code":"T","color":"#9B6D3D","cat":"Interior","note":"Estación de crafteo en almacén y sala de hornos","shape":"full"},{"id":"blast_furnace","name":"Alto Horno","en":"Blast Furnace","code":"H","color":"#5D5E61","cat":"Interior","note":"Muro izquierdo 3×3 en Piso 2","shape":"full"},{"id":"smoker","name":"Ahumador","en":"Smoker","code":"A","color":"#5B4A38","cat":"Interior","note":"Nicho central 3×3 en Piso 2","shape":"full"},{"id":"furnace","name":"Horno","en":"Furnace","code":"F","color":"#787878","cat":"Interior","note":"Muro derecho 3×3 en Piso 2","shape":"full"},{"id":"bookshelf","name":"Estantería","en":"Bookshelf","code":"K","color":"#8C653C","cat":"Interior","note":"Entrada, zona de encantamientos y biblioteca","shape":"full"},{"id":"enchanting_table","name":"Mesa de Encantamientos","en":"Enchanting Table","code":"E","color":"#341C2B","cat":"Interior","note":"Centro del hocico en Piso 3 (7, 10, 5)","shape":"full"},{"id":"red_bed","name":"Cama Roja","en":"Red Bed","code":"Z","color":"#C4332F","cat":"Interior","note":"Dormitorio trasero central en Piso 3","shape":"full"},{"id":"lantern","name":"Farol","en":"Lantern","code":"L","color":"#E6A83A","cat":"Interior","note":"Iluminación cálida de pie y colgante","shape":"thin"},{"id":"chain","name":"Cadena","en":"Chain","code":"i","color":"#454A54","cat":"Interior","note":"Sostiene faroles bajo la mandíbula superior","shape":"thin"},{"id":"flower_pot","name":"Maceta Decorativa","en":"Flower Pot","code":"f","color":"#9E563B","cat":"Interior","note":"Con arbusto seco/flor sobre repisa de cabecera","shape":"thin"},{"id":"oak_leaves","name":"Hojas de Roble","en":"Oak Leaves","code":"V","color":"#4F8A2E","cat":"Exterior","note":"Arbustos en base y enredadera lateral derecha","shape":"full"}],"total_blocks":1875,"counts":{"quartz_stairs":12,"red_stairs":31,"smooth_quartz":429,"red_wool":10,"quartz_slab":12,"spruce_planks":321,"stripped_spruce_log":100,"calcite":285,"white_concrete":174,"oak_leaves":22,"red_carpet":118,"diorite_wall":27,"bookshelf":82,"dark_oak_log":50,"chest":46,"crafting_table":4,"dark_oak_trapdoor":18,"lantern":20,"pale_oak_trapdoor":20,"dark_oak_planks":31,"barrel":8,"blast_furnace":9,"furnace":9,"smoker":9,"chain":6,"enchanting_table":1,"pale_oak_fence_gate":8,"red_bed":2,"diorite":2,"dark_oak_slab":8,"flower_pot":1},"layer_counts":[{"quartz_stairs":4,"red_stairs":3,"smooth_quartz":27,"red_wool":3,"quartz_slab":2,"spruce_planks":146,"stripped_spruce_log":38,"calcite":18,"white_concrete":8,"oak_leaves":9},{"smooth_quartz":30,"red_carpet":27,"white_concrete":11,"diorite_wall":4,"calcite":14,"bookshelf":10,"dark_oak_log":13,"red_stairs":3,"chest":18,"red_wool":5,"spruce_planks":1,"oak_leaves":2,"crafting_table":2},{"quartz_stairs":4,"dark_oak_trapdoor":8,"lantern":4,"white_concrete":7,"smooth_quartz":20,"quartz_slab":2,"dark_oak_log":10,"pale_oak_trapdoor":2,"chest":16,"diorite_wall":2,"red_stairs":3,"red_wool":2,"spruce_planks":1,"calcite":12,"oak_leaves":3},{"diorite_wall":8,"dark_oak_log":9,"smooth_quartz":15,"chest":12,"pale_oak_trapdoor":2,"calcite":14,"red_stairs":3,"white_concrete":6,"lantern":4,"oak_leaves":2,"dark_oak_trapdoor":2},{"diorite_wall":2,"smooth_quartz":16,"pale_oak_trapdoor":2,"white_concrete":4,"dark_oak_planks":8,"red_stairs":3,"spruce_planks":51,"stripped_spruce_log":22,"oak_leaves":1,"calcite":7},{"diorite_wall":3,"quartz_stairs":2,"smooth_quartz":13,"dark_oak_planks":4,"pale_oak_trapdoor":2,"red_stairs":4,"red_carpet":33,"barrel":6,"oak_leaves":2,"white_concrete":7,"crafting_table":2,"calcite":9,"dark_oak_log":2,"blast_furnace":3,"furnace":3,"smoker":3},{"smooth_quartz":24,"calcite":13,"white_concrete":7,"lantern":8,"quartz_stairs":2,"dark_oak_planks":4,"red_stairs":4,"diorite_wall":2,"pale_oak_trapdoor":2,"oak_leaves":1,"dark_oak_log":2,"blast_furnace":3,"furnace":3,"smoker":3},{"smooth_quartz":31,"calcite":21,"chain":4,"white_concrete":8,"dark_oak_planks":4,"quartz_slab":2,"red_stairs":4,"diorite_wall":2,"pale_oak_trapdoor":2,"oak_leaves":2,"dark_oak_log":2,"blast_furnace":3,"furnace":3,"smoker":3},{"smooth_quartz":37,"calcite":23,"stripped_spruce_log":40,"spruce_planks":122,"white_concrete":12,"red_stairs":4},{"smooth_quartz":30,"calcite":19,"white_concrete":10,"bookshelf":23,"red_carpet":58,"enchanting_table":1,"pale_oak_trapdoor":8,"diorite_wall":4,"quartz_slab":2,"pale_oak_fence_gate":8,"red_bed":2,"dark_oak_log":2,"barrel":2},{"diorite":2,"white_concrete":10,"smooth_quartz":19,"calcite":14,"bookshelf":17,"dark_oak_trapdoor":8,"dark_oak_log":2},{"calcite":11,"smooth_quartz":14,"white_concrete":10,"quartz_slab":2,"dark_oak_slab":8,"bookshelf":10,"dark_oak_log":2},{"white_concrete":9,"calcite":17,"smooth_quartz":16,"quartz_slab":2,"bookshelf":13,"lantern":3,"dark_oak_log":2,"flower_pot":1},{"calcite":29,"smooth_quartz":49,"white_concrete":15,"lantern":1,"bookshelf":7,"dark_oak_log":2},{"smooth_quartz":38,"calcite":24,"white_concrete":23,"dark_oak_planks":11,"chain":1,"bookshelf":2,"dark_oak_log":2},{"smooth_quartz":30,"calcite":26,"white_concrete":21,"chain":1},{"smooth_quartz":20,"white_concrete":6,"calcite":14}],"layers":[[[-1,-1,-1,-1,-1,3,17,17,17,3,-1,-1,-1,-1,-1],[-1,-1,-1,-1,3,0,15,15,15,0,3,-1,-1,-1,-1],[-1,-1,-1,-1,4,9,10,9,9,9,4,-1,-1,-1,-1],[-1,-1,-1,-1,1,9,9,9,10,9,1,-1,-1,-1,-1],[-1,-1,-1,0,10,9,10,9,9,9,10,0,-1,-1,-1],[-1,-1,-1,0,9,9,9,9,10,9,9,0,-1,-1,-1],[-1,-1,-1,0,10,9,9,9,9,9,10,0,-1,-1,-1],[-1,-1,0,9,9,9,9,9,10,9,9,9,1,-1,-1],[-1,-1,2,9,10,9,9,9,9,9,10,10,2,-1,-1],[-1,-1,2,9,9,9,9,9,9,9,9,9,0,-1,-1],[-1,-1,0,9,10,9,10,9,9,9,10,10,0,-1,-1],[-1,1,9,9,9,9,9,9,9,9,9,9,9,0,-1],[-1,1,10,9,10,9,10,9,9,9,10,10,9,0,-1],[30,0,9,9,9,9,9,9,9,9,9,9,9,2,30],[30,1,10,9,10,9,10,9,9,9,10,10,9,1,30],[-1,0,9,9,9,9,9,9,9,9,9,9,9,0,30],[-1,2,10,9,10,9,10,9,9,9,10,10,9,2,-1],[30,0,9,9,9,9,9,9,9,10,9,9,9,2,-1],[30,0,9,9,10,9,9,10,9,9,9,9,9,1,30],[-1,1,9,9,9,9,9,9,9,10,9,9,9,1,30],[-1,1,9,9,10,9,9,10,9,9,9,9,9,1,-1],[-1,0,0,1,9,9,9,9,9,10,9,0,0,2,-1],[-1,-1,-1,1,1,0,1,0,0,1,1,0,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,0,-1,16,16,16,-1,0,-1,-1,-1,-1],[-1,-1,-1,2,6,-1,16,16,16,-1,6,2,-1,-1,-1],[-1,-1,-1,0,-1,-1,16,16,16,-1,-1,1,-1,-1,-1],[-1,-1,-1,24,-1,-1,16,16,16,-1,-1,24,-1,-1,-1],[-1,-1,2,24,-1,-1,16,16,16,-1,-1,24,1,-1,-1],[-1,-1,0,24,-1,-1,16,16,16,-1,-1,24,0,-1,-1],[-1,-1,0,24,-1,-1,16,16,16,-1,-1,24,2,-1,-1],[-1,-1,2,24,-1,-1,16,16,16,-1,-1,24,0,-1,-1],[-1,0,2,-1,-1,-1,16,16,16,-1,-1,-1,0,0,-1],[-1,2,11,-1,-1,6,17,17,17,6,-1,-1,11,0,-1],[-1,0,18,-1,-1,0,15,15,15,0,-1,-1,18,0,-1],[-1,0,18,-1,-1,11,15,9,15,11,-1,-1,18,0,-1],[-1,1,11,-1,-1,11,-1,-1,-1,11,-1,-1,11,1,-1],[-1,1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,30],[-1,0,18,-1,-1,-1,18,20,18,-1,-1,-1,18,1,30],[-1,0,11,-1,-1,-1,18,20,18,-1,-1,-1,11,1,-1],[-1,1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,-1],[-1,0,18,-1,-1,-1,18,11,18,-1,-1,-1,18,1,-1],[-1,1,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,11,0,-1],[-1,1,0,0,-1,-1,-1,-1,-1,-1,-1,0,1,0,-1],[-1,-1,-1,2,2,2,0,1,0,2,1,0,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,3,-1,-1,-1,-1,-1,3,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,3,-1,-1,-1,-1,-1,-1,-1,3,-1,-1,-1],[-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,14,-1,-1,-1],[-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,14,-1,-1,-1],[-1,-1,-1,27,-1,-1,-1,-1,-1,-1,-1,27,-1,-1,-1],[-1,-1,2,14,-1,-1,-1,-1,-1,-1,-1,14,0,-1,-1],[-1,-1,4,14,-1,-1,-1,-1,-1,-1,-1,14,4,-1,-1],[-1,-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,11,-1,-1,7,-1,-1,-1,7,-1,-1,11,-1,-1],[-1,0,18,-1,-1,6,17,17,17,6,-1,-1,18,0,-1],[-1,0,18,-1,-1,0,15,9,15,0,-1,-1,18,0,-1],[-1,1,11,-1,-1,11,-1,-1,-1,11,-1,-1,11,0,-1],[-1,1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,30],[-1,1,18,-1,-1,-1,18,-1,18,-1,-1,-1,18,1,30],[-1,2,11,-1,-1,-1,18,27,18,-1,-1,-1,11,0,30],[-1,2,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,-1],[-1,0,18,-1,-1,-1,-1,27,-1,-1,-1,-1,18,1,-1],[-1,0,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,11,0,-1],[-1,1,1,0,-1,-1,-1,-1,-1,-1,-1,1,2,2,-1],[-1,-1,-1,0,1,0,0,0,1,2,1,1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,6,-1,-1,-1,-1,-1,-1,-1,6,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,6,-1,-1,-1,-1,-1,-1,-1,-1,-1,6,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,6,-1,-1,-1,-1,-1,-1,-1,-1,-1,6,-1,-1],[-1,-1,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,11,-1,-1],[-1,0,18,-1,-1,7,-1,-1,-1,7,-1,-1,18,1,-1],[-1,1,18,-1,-1,6,17,17,17,6,-1,-1,18,0,-1],[-1,2,11,27,-1,0,-1,-1,-1,0,-1,27,11,1,-1],[-1,1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,-1],[-1,1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,0,30],[-1,0,11,27,-1,-1,-1,-1,-1,-1,-1,27,11,1,30],[-1,2,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,1,-1],[-1,0,18,-1,-1,-1,14,11,14,-1,-1,-1,18,0,-1],[-1,0,11,-1,-1,-1,-1,-1,-1,-1,-1,-1,11,1,-1],[-1,1,0,1,-1,-1,-1,-1,-1,-1,-1,2,0,2,-1],[-1,-1,-1,2,1,0,1,2,0,1,1,0,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,6,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,6,-1],[-1,0,-1,-1,-1,7,-1,-1,-1,7,-1,-1,-1,0,-1],[-1,2,12,12,12,12,17,17,17,12,12,12,12,2,-1],[-1,-1,9,9,10,10,10,9,9,10,9,10,9,-1,-1],[-1,-1,10,9,9,9,9,10,10,9,10,9,9,-1,30],[-1,0,9,9,9,10,9,9,9,9,9,9,10,1,-1],[-1,0,10,9,9,9,9,10,10,9,10,9,9,1,-1],[-1,0,9,9,9,10,9,9,9,9,9,9,10,1,-1],[-1,0,10,9,9,9,9,10,10,9,10,9,9,0,-1],[-1,0,0,0,9,10,9,9,9,9,9,2,1,2,-1],[-1,-1,-1,1,0,0,1,1,0,0,0,0,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,6,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,3,-1,-1,-1,-1,-1,-1,-1,3,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,0,-1,12,12,7,-1,-1,-1,7,12,12,-1,0,-1],[-1,-1,-1,17,17,6,16,16,16,6,17,17,-1,-1,-1],[-1,-1,19,16,16,16,16,16,16,16,16,16,19,-1,30],[-1,0,19,16,16,16,16,16,16,16,16,16,19,0,30],[-1,2,20,16,16,16,16,16,16,16,16,16,20,2,-1],[-1,2,19,-1,-1,-1,16,16,16,-1,-1,-1,19,1,-1],[-1,2,11,21,21,21,-1,-1,-1,23,23,23,11,2,-1],[-1,1,1,0,-1,-1,22,22,22,-1,-1,0,1,0,-1],[-1,-1,-1,0,0,1,1,2,2,1,1,1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,-1,0,-1,0,-1,-1,-1,-1,-1],[-1,-1,-1,1,-1,-1,-1,-1,-1,-1,-1,2,-1,-1,-1],[-1,-1,-1,-1,27,-1,-1,-1,-1,-1,27,-1,-1,-1,-1],[-1,-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1,-1],[-1,-1,-1,-1,27,-1,-1,-1,-1,-1,27,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,0,3,12,12,-1,-1,-1,-1,-1,12,12,3,1,-1],[-1,0,-1,17,17,6,-1,-1,-1,6,17,17,-1,2,-1],[-1,0,-1,-1,-1,7,-1,-1,-1,7,-1,-1,-1,0,-1],[-1,0,27,-1,-1,-1,-1,-1,-1,-1,-1,-1,27,0,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,30],[-1,0,27,-1,-1,-1,-1,-1,-1,-1,-1,-1,27,1,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1],[-1,0,11,21,21,21,-1,-1,-1,23,23,23,11,0,-1],[-1,0,1,0,-1,-1,22,22,22,-1,-1,1,2,1,-1],[-1,-1,-1,0,0,0,2,1,0,0,0,1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,0,0,0,1,0,0,1,-1,-1,-1,-1],[-1,-1,-1,1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],[-1,-1,0,-1,28,-1,-1,-1,-1,-1,28,-1,0,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1,-1],[-1,-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1,-1],[-1,-1,0,-1,28,-1,-1,-1,-1,-1,28,-1,0,-1,-1],[-1,-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1,-1],[-1,0,-1,12,12,-1,-1,-1,-1,-1,12,12,-1,0,-1],[4,1,1,17,17,6,-1,-1,-1,6,17,17,1,0,4],[-1,2,-1,-1,-1,7,-1,-1,-1,7,-1,-1,-1,1,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,30],[-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,30],[-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1],[-1,0,11,21,21,21,-1,-1,-1,23,23,23,11,0,-1],[-1,2,0,1,-1,-1,22,22,22,-1,-1,1,2,0,-1],[-1,-1,-1,1,0,0,0,0,1,0,0,0,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,0,1,1,1,0,0,0,-1,-1,-1,-1],[-1,-1,-1,0,10,9,9,9,9,9,9,0,-1,-1,-1],[-1,-1,1,10,9,10,9,10,9,10,10,10,2,-1,-1],[-1,-1,0,9,9,9,9,9,9,9,9,9,1,-1,-1],[-1,-1,0,10,9,9,9,10,9,9,10,10,1,-1,-1],[-1,-1,1,9,9,9,9,9,9,9,9,9,1,-1,-1],[-1,0,2,10,9,9,9,10,9,9,10,10,0,1,-1],[-1,2,0,9,9,9,9,9,9,9,9,9,0,1,-1],[-1,1,0,10,9,9,9,10,9,9,10,9,1,1,-1],[-1,0,0,9,9,9,9,9,9,9,9,9,1,0,-1],[-1,2,9,17,17,9,9,10,9,9,17,17,9,0,-1],[1,0,9,-1,-1,9,9,9,9,9,-1,-1,9,1,0],[0,0,9,-1,-1,9,10,9,9,9,-1,-1,10,1,1],[1,2,9,-1,-1,9,9,9,9,9,-1,-1,9,0,0],[-1,0,9,10,9,9,10,9,9,9,9,9,10,0,-1],[-1,0,9,9,9,9,9,9,9,9,9,9,9,0,-1],[-1,0,10,10,9,10,10,10,10,9,10,9,10,1,-1],[-1,0,9,9,9,9,9,9,9,9,9,9,9,1,-1],[-1,2,10,10,9,10,10,10,10,9,10,9,10,0,-1],[-1,1,0,0,-1,-1,-1,-1,-1,-1,-1,0,2,2,-1],[-1,-1,-1,0,0,0,2,2,2,2,0,1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,0,0,1,1,0,2,1,-1,-1,-1,-1],[-1,-1,-1,0,1,24,24,24,24,24,0,0,-1,-1,-1],[-1,-1,0,-1,24,-1,16,16,16,-1,24,-1,0,-1,-1],[-1,-1,0,-1,24,-1,16,25,16,-1,24,-1,0,-1,-1],[-1,-1,0,-1,24,-1,16,16,16,-1,24,-1,1,-1,-1],[-1,-1,0,-1,-1,-1,16,16,16,-1,-1,-1,1,-1,-1],[-1,-1,0,-1,-1,-1,16,16,16,-1,-1,-1,1,-1,-1],[-1,-1,7,-1,-1,-1,16,16,16,-1,-1,-1,7,-1,-1],[-1,-1,7,16,16,16,16,16,16,16,16,16,7,-1,-1],[-1,-1,7,16,16,16,16,16,16,16,16,16,7,-1,-1],[-1,0,7,-1,-1,-1,16,16,16,-1,-1,-1,7,1,-1],[-1,1,-1,-1,-1,6,16,16,16,6,-1,-1,-1,0,-1],[4,0,-1,-1,-1,8,16,16,16,8,-1,-1,-1,1,4],[0,2,-1,-1,-1,8,16,16,16,8,-1,-1,-1,2,1],[-1,2,-1,8,8,6,16,16,16,6,8,8,-1,1,-1],[-1,2,24,-1,-1,-1,16,16,16,-1,-1,-1,24,0,-1],[-1,1,24,-1,-1,-1,16,16,16,-1,-1,-1,24,0,-1],[-1,0,24,-1,-1,-1,16,26,16,-1,-1,-1,24,0,-1],[-1,1,24,24,24,11,19,26,19,11,24,24,24,0,-1],[-1,-1,2,0,0,1,0,1,0,2,2,0,2,-1,-1],[-1,-1,-1,-1,0,1,0,2,0,1,1,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,5,-1,-1,-1,5,-1,-1,-1,-1,-1],[-1,-1,-1,-1,2,0,2,1,0,0,1,-1,-1,-1,-1],[-1,-1,-1,2,0,24,24,24,24,24,0,2,-1,-1,-1],[-1,-1,2,-1,14,-1,-1,-1,-1,-1,14,-1,0,-1,-1],[-1,-1,1,-1,14,-1,-1,-1,-1,-1,14,-1,1,-1,-1],[-1,-1,0,-1,14,-1,-1,-1,-1,-1,14,-1,1,-1,-1],[-1,-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,-1,-1],[-1,-1,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,-1,-1],[-1,1,24,-1,-1,14,-1,-1,-1,14,-1,-1,24,0,-1],[-1,-1,24,24,24,11,-1,-1,-1,11,24,24,24,-1,-1],[-1,-1,2,0,0,1,0,1,1,0,1,0,1,-1,-1],[-1,-1,-1,-1,2,2,2,0,1,0,0,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,1,0,1,2,1,-1,-1,-1,-1,-1],[-1,-1,-1,4,0,2,13,13,13,0,0,4,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1],[-1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,13,-1,-1,-1,-1,-1,-1,-1,-1,-1,13,-1,-1],[-1,-1,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,-1,-1],[-1,0,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,2,-1],[-1,-1,24,24,24,11,13,13,13,11,24,24,24,-1,-1],[-1,-1,0,2,0,1,1,2,2,0,1,1,2,-1,-1],[-1,-1,-1,-1,0,2,1,0,0,1,1,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,2,1,2,1,0,-1,-1,-1,-1,-1],[-1,-1,1,4,0,-1,-1,-1,-1,-1,0,4,0,-1,-1],[-1,-1,1,0,-1,-1,-1,-1,-1,-1,-1,0,1,-1,-1],[-1,-1,1,1,-1,-1,-1,-1,-1,-1,-1,0,1,-1,-1],[-1,-1,2,0,-1,-1,-1,-1,-1,-1,-1,2,1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,-1,-1],[-1,0,24,27,-1,-1,-1,-1,-1,-1,-1,27,24,2,-1],[-1,-1,24,24,24,11,29,-1,27,11,24,24,24,-1,-1],[-1,-1,2,0,1,1,24,24,24,2,1,2,1,-1,-1],[-1,-1,-1,-1,0,1,2,0,1,0,0,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,1,1,1,0,0,0,0,2,0,-1,-1,-1],[-1,-1,-1,1,1,1,1,0,0,2,0,1,-1,-1,-1],[-1,-1,-1,2,1,1,-1,-1,-1,0,0,0,-1,-1,-1],[-1,-1,-1,0,1,0,-1,-1,-1,0,2,0,-1,-1,-1],[-1,-1,2,1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1],[-1,-1,0,1,-1,-1,-1,-1,-1,-1,-1,2,2,-1,-1],[-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1],[-1,-1,0,1,-1,-1,-1,-1,-1,-1,-1,2,0,-1,-1],[-1,0,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,-1],[-1,2,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,-1],[-1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,2,-1],[-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,-1],[-1,2,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,-1],[-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,2,-1],[-1,1,0,-1,-1,-1,-1,27,-1,-1,-1,-1,0,0,-1],[-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,1,-1],[-1,0,1,24,24,11,-1,-1,-1,11,24,24,0,2,-1],[-1,-1,-1,0,1,2,24,24,24,1,0,1,-1,-1,-1],[-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,0,1,2,1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,1,0,0,1,1,-1,-1,-1,-1,-1],[-1,-1,-1,0,1,0,2,1,0,0,0,0,-1,-1,-1],[-1,-1,-1,0,2,2,-1,-1,-1,0,0,2,-1,-1,-1],[-1,-1,-1,2,0,0,-1,-1,-1,0,1,1,-1,-1,-1],[-1,-1,-1,0,2,1,-1,-1,-1,1,1,2,-1,-1,-1],[-1,-1,2,2,-1,-1,-1,-1,-1,-1,-1,1,0,-1,-1],[-1,-1,2,0,-1,-1,-1,-1,-1,-1,-1,0,2,-1,-1],[-1,-1,2,2,-1,-1,-1,-1,-1,-1,-1,0,1,-1,-1],[-1,-1,0,1,-1,-1,-1,-1,-1,-1,-1,0,1,-1,-1],[-1,-1,0,2,12,12,-1,-1,-1,12,12,1,0,-1,-1],[-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,2,2,-1,-1],[-1,-1,2,0,12,12,-1,28,-1,12,12,0,0,-1,-1],[-1,-1,1,0,-1,-1,-1,-1,-1,-1,-1,1,0,-1,-1],[-1,-1,2,1,24,11,12,12,12,11,24,1,0,-1,-1],[-1,-1,-1,-1,1,0,2,0,1,2,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,2,0,0,2,1,-1,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,1,2,1,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,0,0,2,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,1,2,2,0,1,-1,-1,-1,-1,-1],[-1,-1,-1,0,2,0,0,2,1,2,1,2,-1,-1,-1],[-1,-1,-1,0,2,1,-1,-1,-1,2,0,1,-1,-1,-1],[-1,-1,-1,1,0,0,-1,-1,-1,0,1,0,-1,-1,-1],[-1,-1,-1,0,1,1,-1,-1,-1,0,2,1,-1,-1,-1],[-1,-1,-1,2,1,1,-1,-1,-1,0,2,0,-1,-1,-1],[-1,-1,-1,0,1,1,-1,-1,-1,2,0,1,-1,-1,-1],[-1,-1,-1,1,2,0,-1,28,-1,2,0,0,-1,-1,-1],[-1,-1,-1,0,0,2,-1,-1,-1,1,0,0,-1,-1,-1],[-1,-1,-1,2,2,1,-1,-1,-1,1,2,1,-1,-1,-1],[-1,-1,-1,-1,-1,2,1,1,1,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]],[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,2,1,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,1,1,1,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,1,0,0,1,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,1,0,1,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,2,1,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,1,0,0,1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,0,1,2,2,1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,2,0,1,0,2,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]]};
+
+const ZONE_LABELS = {
+  1: "Planta Baja · Huella de abeto y escalones de entrada",
+  2: "Nivel 1 · Alfombra roja, cofres, estanterías y dientes",
+  3: "Nivel 1 · Escalera central, almacén y faroles",
+  4: "Nivel 1 · Tope almacén, raíces de colmillos y bisagra",
+  5: "Nivel 2 · Entrepiso de madera y llegada central",
+  6: "Nivel 2 · Muro de 27 hornos, barriles y escaleras lat.",
+  7: "Nivel 2 + Colmillos superiores y faroles colgantes",
+  8: "Encía superior, cadenas y cierre del Nivel 2",
+  9: "Nivel 3 · Piso hocico/cráneo (2 huecos de escalera)",
+  10: "Nivel 3 · Alfombra en cruz, encantamientos y cama",
+  11: "Nivel 3 · Fosas nasales (diorita) y ventanas bajas",
+  12: "Hocico frontal, ranura nasal y repisa de cama",
+  13: "Estanterías aéreas, maceta y fenestra antorbital",
+  14: "Arcos de órbita ocular y pendiente del hocico",
+  15: "Vigas oscuras, corona de biblioteca y cadena central",
+  16: "Domo superior del cráneo (perfil estrechado)",
+  17: "Corona superior del cráneo (cresta T-Rex)",
+};
+
+const { x: SX, y: SY, z: SZ } = MODEL.dims;
+const PAL = MODEL.palette;
+
+let state = {
+  y: 1,
+  ghost: true,
+  codes: true,
+  slice3D: false,
+  rot: 0,
+  highlightId: null,
+  sideMode: "ext",
+  frontMode: "ext",
+  matScope: "all",
+  matCat: "Todas",
+  tab: "plan",
+  playing: false,
+  timer: null,
+  checks: {},
+};
+
+try {
+  const saved = localStorage.getItem("trex_mc_checks_v1");
+  if (saved) state.checks = JSON.parse(saved);
+} catch (e) {}
+
+function saveChecks() {
+  try { localStorage.setItem("trex_mc_checks_v1", JSON.stringify(state.checks)); } catch (e) {}
+}
+
+function getCss(name, fallback) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
+function hexToRgb(h) {
+  const n = parseInt(h.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function shadeHex(h, f) {
+  const [r, g, b] = hexToRgb(h);
+  const cl = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${cl(r)},${cl(g)},${cl(b)})`;
+}
+function lum(h) {
+  const [r, g, b] = hexToRgb(h);
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+function fmtStacks(n) {
+  const st = Math.floor(n / 64);
+  const rem = n % 64;
+  return st > 0 ? `${st} st + ${rem}` : `${rem}`;
+}
+
+function getBlock(x, y, z) {
+  if (x < 0 || x >= SX || y < 1 || y > SY || z < 0 || z >= SZ) return -1;
+  return MODEL.layers[y - 1][z][x];
+}
+
+// ============================================================
+// 1. 2D GRID RENDERER
+// ============================================================
+const gridCanvas = document.getElementById("gridCanvas");
+const gCtx = gridCanvas.getContext("2d");
+const GRID_CELL = 26;
+const GRID_PAD_L = 30;
+const GRID_PAD_T = 26;
+const GRID_PAD_R = 14;
+const GRID_PAD_B = 22;
+
+function drawGrid() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = GRID_PAD_L + SX * GRID_CELL + GRID_PAD_R;
+  const H = GRID_PAD_T + SZ * GRID_CELL + GRID_PAD_B;
+  gridCanvas.width = W * dpr;
+  gridCanvas.height = H * dpr;
+  gridCanvas.style.width = W + "px";
+  gridCanvas.style.height = H + "px";
+  gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bg = getCss("--card", "#1e293b");
+  const content = getCss("--content", "#0f172a");
+  const border = getCss("--card-border", "#334155");
+  const fg = getCss("--foreground", "#f1f5f9");
+  const muted = getCss("--muted-foreground", "#94a3b8");
+  const primary = getCss("--primary", "#3b82f6");
+
+  gCtx.fillStyle = bg;
+  gCtx.fillRect(0, 0, W, H);
+
+  // Axis labels
+  gCtx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+  gCtx.textAlign = "center";
+  gCtx.textBaseline = "middle";
+  gCtx.fillStyle = muted;
+  for (let x = 0; x < SX; x++) {
+    gCtx.fillStyle = x === 7 ? primary : muted;
+    gCtx.fillText(String(x), GRID_PAD_L + x * GRID_CELL + GRID_CELL / 2, GRID_PAD_T - 12);
+  }
+  for (let z = 0; z < SZ; z++) {
+    gCtx.fillStyle = muted;
+    gCtx.fillText(String(z), GRID_PAD_L - 15, GRID_PAD_T + z * GRID_CELL + GRID_CELL / 2);
+  }
+
+  // Subtle background for build grid
+  gCtx.fillStyle = content;
+  gCtx.fillRect(GRID_PAD_L, GRID_PAD_T, SX * GRID_CELL, SZ * GRID_CELL);
+
+  // Cells
+  const y = state.y;
+  for (let z = 0; z < SZ; z++) {
+    for (let x = 0; x < SX; x++) {
+      const cx = GRID_PAD_L + x * GRID_CELL;
+      const cy = GRID_PAD_T + z * GRID_CELL;
+      const bi = getBlock(x, y, z);
+
+      // Ghost previous layer
+      if (state.ghost && y > 1 && bi === -1) {
+        const gi = getBlock(x, y - 1, z);
+        if (gi !== -1) {
+          gCtx.save();
+          gCtx.globalAlpha = 0.22;
+          gCtx.fillStyle = PAL[gi].color;
+          gCtx.fillRect(cx + 1, cy + 1, GRID_CELL - 2, GRID_CELL - 2);
+          gCtx.restore();
+        }
+      }
+
+      if (bi !== -1) {
+        const p = PAL[bi];
+        const dimmed = state.highlightId && state.highlightId !== p.id;
+        gCtx.save();
+        if (dimmed) gCtx.globalAlpha = 0.18;
+        gCtx.fillStyle = p.color;
+        gCtx.fillRect(cx + 1, cy + 1, GRID_CELL - 2, GRID_CELL - 2);
+
+        // Shape indicator
+        if (p.shape === "stair") {
+          gCtx.fillStyle = shadeHex(p.color, 0.72);
+          gCtx.fillRect(cx + 1, cy + GRID_CELL / 2, GRID_CELL - 2, GRID_CELL / 2 - 1);
+        } else if (p.shape === "slab") {
+          gCtx.strokeStyle = shadeHex(p.color, 0.55);
+          gCtx.lineWidth = 2;
+          gCtx.strokeRect(cx + 3, cy + 3, GRID_CELL - 6, GRID_CELL - 6);
+        } else if (p.shape === "flat") {
+          gCtx.strokeStyle = shadeHex(p.color, 0.65);
+          gCtx.lineWidth = 1.5;
+          gCtx.setLineDash([3, 2]);
+          gCtx.strokeRect(cx + 2, cy + 2, GRID_CELL - 4, GRID_CELL - 4);
+          gCtx.setLineDash([]);
+        } else if (p.shape === "thin") {
+          gCtx.fillStyle = bg;
+          gCtx.globalAlpha = dimmed ? 0.1 : 0.45;
+          gCtx.fillRect(cx + 1, cy + 1, GRID_CELL - 2, GRID_CELL - 2);
+          gCtx.globalAlpha = dimmed ? 0.18 : 1;
+          gCtx.fillStyle = p.color;
+          gCtx.fillRect(cx + 6, cy + 6, GRID_CELL - 12, GRID_CELL - 12);
+        }
+
+        if (state.codes) {
+          gCtx.fillStyle = lum(p.color) > 155 ? "#1e293b" : "#f8fafc";
+          gCtx.font = "bold 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+          gCtx.fillText(p.code, cx + GRID_CELL / 2, cy + GRID_CELL / 2 + 0.5);
+        }
+
+        if (state.highlightId === p.id) {
+          gCtx.strokeStyle = primary;
+          gCtx.lineWidth = 2.5;
+          gCtx.strokeRect(cx + 1, cy + 1, GRID_CELL - 2, GRID_CELL - 2);
+        }
+        gCtx.restore();
+      }
+
+      // Grid line
+      gCtx.strokeStyle = border;
+      gCtx.lineWidth = 0.6;
+      gCtx.strokeRect(cx, cy, GRID_CELL, GRID_CELL);
+    }
+  }
+
+  // Center symmetry axis X=7
+  const symX = GRID_PAD_L + 7 * GRID_CELL + GRID_CELL / 2;
+  gCtx.save();
+  gCtx.strokeStyle = primary;
+  gCtx.globalAlpha = 0.45;
+  gCtx.lineWidth = 1.5;
+  gCtx.setLineDash([4, 4]);
+  gCtx.beginPath();
+  gCtx.moveTo(symX, GRID_PAD_T);
+  gCtx.lineTo(symX, GRID_PAD_T + SZ * GRID_CELL);
+  gCtx.stroke();
+  gCtx.restore();
+
+  // Footer note inside canvas
+  gCtx.fillStyle = muted;
+  gCtx.font = "11px sans-serif";
+  gCtx.fillText("Eje X (Izquierda 0 → Derecha 14)", GRID_PAD_L + (SX * GRID_CELL) / 2, H - 9);
+}
+
+function inspectGridAt(evt) {
+  const rect = gridCanvas.getBoundingClientRect();
+  const px = evt.clientX - rect.left;
+  const py = evt.clientY - rect.top;
+  const x = Math.floor((px - GRID_PAD_L) / GRID_CELL);
+  const z = Math.floor((py - GRID_PAD_T) / GRID_CELL);
+  const box = document.getElementById("gridInspector");
+  if (x < 0 || x >= SX || z < 0 || z >= SZ) return;
+  const bi = getBlock(x, state.y, z);
+  if (bi === -1) {
+    const prev = state.y > 1 ? getBlock(x, state.y - 1, z) : -1;
+    box.innerHTML = `<span class="font-mono">(${x}, ${state.y}, ${z})</span> · <span class="text-[var(--muted-foreground)]">Aire${prev !== -1 ? ` (debajo: ${PAL[prev].name})` : ""}</span>`;
+    return;
+  }
+  const p = PAL[bi];
+  box.innerHTML = `
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="inline-block w-4 h-4 rounded border border-[var(--border)] shrink-0" style="background:${p.color}"></span>
+      <span class="font-semibold">${p.name}</span>
+      <span class="text-[var(--muted-foreground)] font-mono">[${p.code}]</span>
+      <span class="font-mono text-[var(--muted-foreground)]">(${x}, ${state.y}, ${z})</span>
+    </div>
+    <span class="text-[var(--muted-foreground)]">${p.note}</span>
+  `;
+}
+gridCanvas.addEventListener("mousemove", inspectGridAt);
+gridCanvas.addEventListener("click", inspectGridAt);
+
+// ============================================================
+// 2. 3D ISOMETRIC RENDERER (4 ROTATIONS)
+// ============================================================
+const isoCanvas = document.getElementById("isoCanvas");
+const iCtx = isoCanvas.getContext("2d");
+
+function drawIso() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = 520, H = 370;
+  isoCanvas.width = W * dpr;
+  isoCanvas.height = H * dpr;
+  isoCanvas.style.width = W + "px";
+  isoCanvas.style.height = H + "px";
+  iCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bg = getCss("--content", "#0f172a");
+  const muted = getCss("--muted-foreground", "#94a3b8");
+  iCtx.fillStyle = bg;
+  iCtx.fillRect(0, 0, W, H);
+
+  const scale = 11.2;
+  const hw = scale * 0.866;
+  const hh = scale * 0.5;
+  const ox = W / 2;
+  const oy = H * 0.69;
+
+  // Map (x, z) -> rotated (rx, rz) centered around (7, 11)
+  const rot = state.rot;
+  const mapRot = (x, z) => {
+    const cx = x - 7;
+    const cz = z - 11;
+    if (rot === 0) return [cx, -cz];       // Frente-Der (boca izq-inf, costado der-inf)
+    if (rot === 1) return [-cz, -cx];      // Frente-Izq
+    if (rot === 2) return [-cx, cz];       // Atrás-Izq
+    return [cz, cx];                       // Atrás-Der
+  };
+
+  // Draw grass base footprint lightly
+  const corners = [[0,0],[14,0],[14,22],[0,22]].map(([x,z]) => {
+    const [rx, rz] = mapRot(x, z);
+    return [ox + (rx - rz) * hw, oy + (rx + rz) * hh];
+  });
+  iCtx.beginPath();
+  corners.forEach(([x,y], idx) => idx === 0 ? iCtx.moveTo(x,y) : iCtx.lineTo(x,y));
+  iCtx.closePath();
+  iCtx.fillStyle = "rgba(95, 145, 58, 0.22)";
+  iCtx.fill();
+  iCtx.strokeStyle = "rgba(95, 145, 58, 0.45)";
+  iCtx.lineWidth = 1;
+  iCtx.stroke();
+
+  const yStart = state.slice3D ? state.y : 1;
+  const yEnd = state.y;
+  const items = [];
+  for (let y = yStart; y <= yEnd; y++) {
+    for (let z = 0; z < SZ; z++) {
+      for (let x = 0; x < SX; x++) {
+        const bi = getBlock(x, y, z);
+        if (bi === -1) continue;
+        const [rx, rz] = mapRot(x, z);
+        items.push({ depth: rx + rz, y, rx, rz, bi });
+      }
+    }
+  }
+  items.sort((a, b) => a.depth !== b.depth ? a.depth - b.depth : a.y - b.y);
+
+  for (const it of items) {
+    const p = PAL[it.bi];
+    const h = p.shape === "flat" ? 0.16 * scale : p.shape === "slab" ? 0.5 * scale : scale;
+    const wf = p.shape === "thin" ? 0.45 : 1.0;
+    const px = ox + (it.rx - it.rz) * hw;
+    const py = oy + (it.rx + it.rz) * hh - it.y * scale;
+    const hwb = hw * wf;
+    const hhb = hh * wf;
+    const ty = py - h;
+
+    const dimmed = state.highlightId && state.highlightId !== p.id;
+    const isTopLayer = it.y === state.y;
+    iCtx.globalAlpha = dimmed ? 0.14 : (state.slice3D || isTopLayer || state.y === SY ? 1.0 : 0.88);
+
+    const out = shadeHex(p.color, 0.5);
+    iCtx.lineWidth = 0.55;
+    iCtx.strokeStyle = out;
+
+    // Left face
+    iCtx.fillStyle = shadeHex(p.color, 0.85);
+    iCtx.beginPath();
+    iCtx.moveTo(px - hwb, ty);
+    iCtx.lineTo(px, ty + hhb);
+    iCtx.lineTo(px, py + hhb);
+    iCtx.lineTo(px - hwb, py);
+    iCtx.closePath();
+    iCtx.fill();
+    iCtx.stroke();
+
+    // Right face
+    iCtx.fillStyle = shadeHex(p.color, 0.70);
+    iCtx.beginPath();
+    iCtx.moveTo(px + hwb, ty);
+    iCtx.lineTo(px, ty + hhb);
+    iCtx.lineTo(px, py + hhb);
+    iCtx.lineTo(px + hwb, py);
+    iCtx.closePath();
+    iCtx.fill();
+    iCtx.stroke();
+
+    // Top face
+    iCtx.fillStyle = shadeHex(p.color, 1.05);
+    iCtx.beginPath();
+    iCtx.moveTo(px, ty - hhb);
+    iCtx.lineTo(px + hwb, ty);
+    iCtx.lineTo(px, ty + hhb);
+    iCtx.lineTo(px - hwb, ty);
+    iCtx.closePath();
+    iCtx.fill();
+    iCtx.stroke();
+  }
+  iCtx.globalAlpha = 1;
+
+  // Front compass dot (Z=0, X=7)
+  const [fx, fz] = mapRot(7, -1);
+  const fpx = ox + (fx - fz) * hw;
+  const fpy = oy + (fx + fz) * hh;
+  iCtx.fillStyle = "#ef4444";
+  iCtx.beginPath();
+  iCtx.arc(fpx, fpy, 4, 0, Math.PI * 2);
+  iCtx.fill();
+  iCtx.font = "11px sans-serif";
+  iCtx.fillStyle = muted;
+  iCtx.textAlign = "center";
+  iCtx.fillText("Entrada", fpx, fpy + 13);
+
+  document.getElementById("isoModeLabel").textContent = state.slice3D
+    ? `(solo capa Y=${state.y})`
+    : `(acumulado Y=1..${state.y})`;
+}
+
+// ============================================================
+// 3. SIDE & FRONT ORTHOGRAPHIC VIEWS
+// ============================================================
+const sideCanvas = document.getElementById("sideCanvas");
+const sCtx = sideCanvas.getContext("2d");
+const ORTHO_CELL = 24;
+const O_PAD_L = 38, O_PAD_T = 22, O_PAD_R = 16, O_PAD_B = 28;
+
+function drawSide() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = O_PAD_L + SZ * ORTHO_CELL + O_PAD_R;
+  const H = O_PAD_T + SY * ORTHO_CELL + O_PAD_B;
+  sideCanvas.width = W * dpr;
+  sideCanvas.height = H * dpr;
+  sideCanvas.style.width = W + "px";
+  sideCanvas.style.height = H + "px";
+  sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bg = getCss("--card", "#1e293b");
+  const content = getCss("--content", "#0f172a");
+  const muted = getCss("--muted-foreground", "#94a3b8");
+  const primary = getCss("--primary", "#3b82f6");
+
+  sCtx.fillStyle = bg;
+  sCtx.fillRect(0, 0, W, H);
+  sCtx.fillStyle = content;
+  sCtx.fillRect(O_PAD_L, O_PAD_T, SZ * ORTHO_CELL, SY * ORTHO_CELL);
+
+  // Draw blocks
+  for (let y = 1; y <= SY; y++) {
+    for (let z = 0; z < SZ; z++) {
+      let bi = -1, f = 1;
+      if (state.sideMode === "cut") {
+        bi = getBlock(7, y, z);
+        f = 1.0;
+      } else if (state.sideMode === "ext") {
+        for (let x = SX - 1; x >= 0; x--) {
+          const b = getBlock(x, y, z);
+          if (b !== -1) { bi = b; f = 0.72 + 0.28 * (x / (SX - 1)); break; }
+        }
+      } else {
+        for (let x = 0; x < SX; x++) {
+          const b = getBlock(x, y, z);
+          if (b !== -1) { bi = b; f = 0.72 + 0.28 * ((SX - 1 - x) / (SX - 1)); break; }
+        }
+      }
+      if (bi !== -1) {
+        const px = O_PAD_L + z * ORTHO_CELL;
+        const py = O_PAD_T + (SY - y) * ORTHO_CELL;
+        const col = shadeHex(PAL[bi].color, f);
+        sCtx.fillStyle = col;
+        sCtx.fillRect(px, py, ORTHO_CELL - 1, ORTHO_CELL - 1);
+      }
+    }
+  }
+
+  // Highlight current Y row
+  const hy = O_PAD_T + (SY - state.y) * ORTHO_CELL;
+  sCtx.strokeStyle = primary;
+  sCtx.lineWidth = 2.5;
+  sCtx.strokeRect(O_PAD_L, hy, SZ * ORTHO_CELL, ORTHO_CELL);
+
+  // Labels
+  sCtx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+  sCtx.textAlign = "center";
+  sCtx.textBaseline = "middle";
+  for (let z = 0; z < SZ; z += 2) {
+    sCtx.fillStyle = muted;
+    sCtx.fillText(String(z), O_PAD_L + z * ORTHO_CELL + ORTHO_CELL / 2, H - 13);
+  }
+  for (let y = 1; y <= SY; y++) {
+    sCtx.fillStyle = y === state.y ? primary : muted;
+    sCtx.fillText("Y" + y, 18, O_PAD_T + (SY - y) * ORTHO_CELL + ORTHO_CELL / 2);
+  }
+}
+
+sideCanvas.addEventListener("click", (e) => {
+  const rect = sideCanvas.getBoundingClientRect();
+  const py = e.clientY - rect.top;
+  const y = SY - Math.floor((py - O_PAD_T) / ORTHO_CELL);
+  if (y >= 1 && y <= SY) setLayer(y);
+});
+
+const frontCanvas = document.getElementById("frontCanvas");
+const fCtx = frontCanvas.getContext("2d");
+
+function drawFront() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = O_PAD_L + SX * ORTHO_CELL + O_PAD_R;
+  const H = O_PAD_T + SY * ORTHO_CELL + O_PAD_B;
+  frontCanvas.width = W * dpr;
+  frontCanvas.height = H * dpr;
+  frontCanvas.style.width = W + "px";
+  frontCanvas.style.height = H + "px";
+  fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bg = getCss("--card", "#1e293b");
+  const content = getCss("--content", "#0f172a");
+  const muted = getCss("--muted-foreground", "#94a3b8");
+  const primary = getCss("--primary", "#3b82f6");
+
+  fCtx.fillStyle = bg;
+  fCtx.fillRect(0, 0, W, H);
+  fCtx.fillStyle = content;
+  fCtx.fillRect(O_PAD_L, O_PAD_T, SX * ORTHO_CELL, SY * ORTHO_CELL);
+
+  for (let y = 1; y <= SY; y++) {
+    for (let x = 0; x < SX; x++) {
+      let bi = -1, f = 1;
+      if (state.frontMode === "z20") {
+        bi = getBlock(x, y, 20);
+        if (bi === -1) bi = getBlock(x, y, 21);
+      } else if (state.frontMode === "z14") {
+        bi = getBlock(x, y, 14);
+      } else {
+        for (let z = 0; z < SZ; z++) {
+          const b = getBlock(x, y, z);
+          if (b !== -1) { bi = b; f = 1.0 - 0.35 * (z / (SZ - 1)); break; }
+        }
+      }
+      if (bi !== -1) {
+        const px = O_PAD_L + x * ORTHO_CELL;
+        const py = O_PAD_T + (SY - y) * ORTHO_CELL;
+        fCtx.fillStyle = shadeHex(PAL[bi].color, f);
+        fCtx.fillRect(px, py, ORTHO_CELL - 1, ORTHO_CELL - 1);
+      }
+    }
+  }
+
+  const hy = O_PAD_T + (SY - state.y) * ORTHO_CELL;
+  fCtx.strokeStyle = primary;
+  fCtx.lineWidth = 2.5;
+  fCtx.strokeRect(O_PAD_L, hy, SX * ORTHO_CELL, ORTHO_CELL);
+
+  fCtx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+  fCtx.textAlign = "center";
+  fCtx.textBaseline = "middle";
+  for (let x = 0; x < SX; x++) {
+    fCtx.fillStyle = x === 7 ? primary : muted;
+    fCtx.fillText(String(x), O_PAD_L + x * ORTHO_CELL + ORTHO_CELL / 2, H - 13);
+  }
+  for (let y = 1; y <= SY; y++) {
+    fCtx.fillStyle = y === state.y ? primary : muted;
+    fCtx.fillText("Y" + y, 18, O_PAD_T + (SY - y) * ORTHO_CELL + ORTHO_CELL / 2);
+  }
+}
+
+frontCanvas.addEventListener("click", (e) => {
+  const rect = frontCanvas.getBoundingClientRect();
+  const py = e.clientY - rect.top;
+  const y = SY - Math.floor((py - O_PAD_T) / ORTHO_CELL);
+  if (y >= 1 && y <= SY) setLayer(y);
+});
+
+// ============================================================
+// 4. LEGEND & MATERIALS TABLE
+// ============================================================
+function renderLayerLegend() {
+  const lc = MODEL.layer_counts[state.y - 1];
+  const entries = Object.entries(lc).sort((a, b) => b[1] - a[1]);
+  const totalLayer = entries.reduce((s, [, n]) => s + n, 0);
+  document.getElementById("layerBlockCount").textContent = String(totalLayer);
+
+  const el = document.getElementById("layerLegend");
+  el.innerHTML = "";
+  const clearBtn = document.getElementById("btnClearFilter");
+  clearBtn.classList.toggle("hidden", !state.highlightId);
+
+  for (const [id, cnt] of entries) {
+    const p = PAL.find((k) => k.id === id);
+    if (!p) continue;
+    const active = state.highlightId === id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg border text-left transition ${
+      active ? "border-[var(--primary)] bg-[var(--secondary)]" : "border-[var(--card-border)] hover:opacity-85"
+    }`;
+    btn.innerHTML = `
+      <span class="flex items-center gap-2 min-w-0">
+        <span class="w-4 h-4 rounded border border-[var(--border)] shrink-0 flex items-center justify-center font-mono text-[10px] font-bold" style="background:${p.color};color:${lum(p.color)>155?'#1e293b':'#f8fafc'}">${p.code}</span>
+        <span class="truncate">${p.name}</span>
+      </span>
+      <span class="font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">×${cnt}</span>
+    `;
+    btn.addEventListener("click", () => {
+      state.highlightId = state.highlightId === id ? null : id;
+      drawGrid();
+      drawIso();
+      renderLayerLegend();
+    });
+    el.appendChild(btn);
+  }
+}
+
+function renderCatFilters() {
+  const cats = ["Todas", ...new Set(PAL.map((p) => p.cat))];
+  const wrap = document.getElementById("catFilters");
+  wrap.innerHTML = "";
+  for (const cat of cats) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `px-2.5 py-1 rounded-md border ${
+      state.matCat === cat ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "border-[var(--card-border)] text-[var(--muted-foreground)]"
+    }`;
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      state.matCat = cat;
+      renderCatFilters();
+      renderMaterials();
+    });
+    wrap.appendChild(btn);
+  }
+}
+
+function renderMaterials() {
+  const srcCounts = state.matScope === "all" ? MODEL.counts : MODEL.layer_counts[state.y - 1];
+  const tbody = document.getElementById("matTableBody");
+  tbody.innerHTML = "";
+
+  let totalScope = 0, checkedScope = 0;
+  const rows = PAL
+    .map((p) => ({ p, n: srcCounts[p.id] || 0 }))
+    .filter((r) => r.n > 0 && (state.matCat === "Todas" || r.p.cat === state.matCat))
+    .sort((a, b) => b.n - a.n);
+
+  for (const { p, n } of rows) {
+    totalScope += n;
+    const isChecked = !!state.checks[p.id];
+    if (isChecked) checkedScope += n;
+
+    const noteExtra = p.id === "red_bed" ? " (2 bloques = 1 cama)" : "";
+    const tr = document.createElement("tr");
+    tr.className = `border-b border-[var(--card-border)] ${isChecked ? "opacity-55 line-through" : ""}`;
+    tr.innerHTML = `
+      <td class="py-2 px-2"><input type="checkbox" ${isChecked ? "checked" : ""} class="accent-[var(--primary)] cursor-pointer" data-mat="${p.id}" /></td>
+      <td class="py-2 px-2 font-medium">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-3.5 h-3.5 rounded border border-[var(--border)] inline-block shrink-0" style="background:${p.color}"></span>
+          <span>${p.name} <span class="text-[var(--muted-foreground)] font-normal">(${p.en})</span></span>
+        </span>
+      </td>
+      <td class="py-2 px-2 font-mono">${p.code}</td>
+      <td class="py-2 px-2 text-[var(--muted-foreground)]">${p.cat}</td>
+      <td class="py-2 px-2 text-right font-mono tabular-nums">${n}</td>
+      <td class="py-2 px-2 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${fmtStacks(n)}</td>
+      <td class="py-2 px-2 text-[var(--muted-foreground)]">${p.note}${noteExtra}</td>
+    `;
+    tr.querySelector("input").addEventListener("change", (e) => {
+      state.checks[p.id] = e.target.checked;
+      saveChecks();
+      renderMaterials();
+    });
+    tbody.appendChild(tr);
+  }
+
+  const pct = totalScope > 0 ? Math.round((checkedScope / totalScope) * 100) : 0;
+  document.getElementById("matProgressText").textContent = `${checkedScope} / ${totalScope} bloques (${pct}%)`;
+  document.getElementById("matProgressBar").style.width = `${pct}%`;
+  document.getElementById("matScopeLayer").textContent = `Solo Capa Y=${state.y}`;
+}
+
+// ============================================================
+// 5. STATE SYNC & EVENTS
+// ============================================================
+function setLayer(ny) {
+  state.y = Math.max(1, Math.min(SY, ny));
+  document.getElementById("layerSlider").value = String(state.y);
+  document.getElementById("layerLabel").textContent = `Y = ${state.y} / ${SY}`;
+  document.getElementById("layerSummaryPill").textContent = `Capa Y=${state.y}`;
+  document.getElementById("gridTitleY").textContent = `Y = ${state.y}`;
+  document.getElementById("layerZone").textContent = ZONE_LABELS[state.y] || "";
+
+  document.querySelectorAll(".jump-btn").forEach((b) => {
+    const active = Number(b.dataset.jump) === state.y;
+    b.className = `jump-btn px-2.5 py-1 rounded-md border ${
+      active ? "bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--primary)] font-medium" : "border-[var(--card-border)] hover:opacity-85"
+    }`;
+  });
+
+  drawAll();
+  renderLayerLegend();
+  if (state.tab === "materials") renderMaterials();
+}
+
+function drawAll() {
+  drawGrid();
+  drawIso();
+  if (state.tab === "side") drawSide();
+  if (state.tab === "front") drawFront();
+}
+
+document.getElementById("layerSlider").addEventListener("input", (e) => setLayer(Number(e.target.value)));
+document.getElementById("btnPrev").addEventListener("click", () => setLayer(state.y - 1));
+document.getElementById("btnNext").addEventListener("click", () => setLayer(state.y + 1));
+document.getElementById("chkGhost").addEventListener("change", (e) => { state.ghost = e.target.checked; drawGrid(); });
+document.getElementById("chkCodes").addEventListener("change", (e) => { state.codes = e.target.checked; drawGrid(); });
+document.getElementById("chkSlice3D").addEventListener("change", (e) => { state.slice3D = e.target.checked; drawIso(); });
+document.getElementById("btnClearFilter").addEventListener("click", () => {
+  state.highlightId = null;
+  drawGrid(); drawIso(); renderLayerLegend();
+});
+
+document.querySelectorAll(".jump-btn").forEach((b) => {
+  b.addEventListener("click", () => setLayer(Number(b.dataset.jump)));
+});
+
+document.querySelectorAll(".rot-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.rot = Number(b.dataset.rot);
+    document.querySelectorAll(".rot-btn").forEach((x) => {
+      const a = Number(x.dataset.rot) === state.rot;
+      x.className = `rot-btn px-2 py-1 rounded border border-[var(--card-border)] ${a ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : ""}`;
+    });
+    drawIso();
+  });
+});
+
+document.querySelectorAll(".side-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.sideMode = b.dataset.side;
+    document.querySelectorAll(".side-btn").forEach((x) => {
+      const a = x.dataset.side === state.sideMode;
+      x.className = `side-btn px-2.5 py-1 rounded-md ${a ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "border border-[var(--card-border)]"}`;
+    });
+    drawSide();
+  });
+});
+
+document.querySelectorAll(".front-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.frontMode = b.dataset.front;
+    document.querySelectorAll(".front-btn").forEach((x) => {
+      const a = x.dataset.front === state.frontMode;
+      x.className = `front-btn px-2.5 py-1 rounded-md ${a ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "border border-[var(--card-border)]"}`;
+    });
+    drawFront();
+  });
+});
+
+document.querySelectorAll(".tab-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.tab = b.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach((x) => {
+      const a = x.dataset.tab === state.tab;
+      x.className = `tab-btn px-3 py-1.5 rounded-lg ${a ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "border border-[var(--card-border)] text-[var(--muted-foreground)]"}`;
+    });
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+    document.getElementById(`tab-${state.tab}`).classList.remove("hidden");
+    if (state.tab === "side") drawSide();
+    if (state.tab === "front") drawFront();
+    if (state.tab === "materials") { renderCatFilters(); renderMaterials(); }
+    if (state.tab === "plan") { drawGrid(); drawIso(); }
+  });
+});
+
+document.getElementById("matScopeAll").addEventListener("click", () => {
+  state.matScope = "all";
+  document.getElementById("matScopeAll").className = "px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]";
+  document.getElementById("matScopeLayer").className = "px-2.5 py-1 rounded-md border border-[var(--card-border)]";
+  renderMaterials();
+});
+document.getElementById("matScopeLayer").addEventListener("click", () => {
+  state.matScope = "layer";
+  document.getElementById("matScopeLayer").className = "px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]";
+  document.getElementById("matScopeAll").className = "px-2.5 py-1 rounded-md border border-[var(--card-border)]";
+  renderMaterials();
+});
+document.getElementById("btnResetChecks").addEventListener("click", () => {
+  state.checks = {};
+  saveChecks();
+  renderMaterials();
+});
+
+// Play animation
+document.getElementById("btnPlay").addEventListener("click", () => {
+  state.playing = !state.playing;
+  const btn = document.getElementById("btnPlay");
+  if (state.playing) {
+    btn.textContent = "⏸ Pausar";
+    if (state.y >= SY) setLayer(1);
+    state.timer = setInterval(() => {
+      if (state.y >= SY) {
+        clearInterval(state.timer);
+        state.playing = false;
+        btn.textContent = "▶ Animar";
+      } else {
+        setLayer(state.y + 1);
+      }
+    }, 650);
+  } else {
+    clearInterval(state.timer);
+    btn.textContent = "▶ Animar";
+  }
+});
+
+// Theme manager (standalone web)
+function applyTheme(mode) {
+  if (mode === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("btnTheme").textContent = "🌙 Tema oscuro";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    document.getElementById("btnTheme").textContent = "☀️ Tema claro";
+  }
+  try { localStorage.setItem("trex_mc_theme_v1", mode); } catch (e) {}
+  drawAll();
+}
+
+let initialTheme = "dark";
+try {
+  const savedTheme = localStorage.getItem("trex_mc_theme_v1");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    initialTheme = savedTheme;
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    initialTheme = "light";
+  }
+} catch (e) {}
+
+document.getElementById("btnTheme").addEventListener("click", () => {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  applyTheme(isLight ? "dark" : "light");
+});
+
+// Copy link button
+document.getElementById("btnCopyLink").addEventListener("click", async () => {
+  const btn = document.getElementById("btnCopyLink");
+  const url = window.location.href;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    const prev = btn.textContent;
+    btn.textContent = "✓ ¡Copiado!";
+    setTimeout(() => { btn.textContent = prev; }, 1800);
+  } catch (e) {
+    window.prompt("Copia este enlace:", url);
+  }
+});
+
+// Keyboard shortcuts for layer navigation
+window.addEventListener("keydown", (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (e.key === "ArrowUp" || e.key === "ArrowRight") {
+    e.preventDefault();
+    setLayer(state.y + 1);
+  } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    setLayer(state.y - 1);
+  }
+});
+
+// Live theme sync
+window.addEventListener("themechange", () => {
+  drawAll();
+});
+
+// Init
+applyTheme(initialTheme);
+setLayer(1);
+renderCatFilters();
+</script>
+</body>
+</html>
